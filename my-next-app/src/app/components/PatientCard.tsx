@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
 
@@ -14,19 +13,19 @@ interface Patient {
   age: number;
   photo_url: string | null;
   contact: Contact[];
-  medical_issue: string;
+  medical_issue: 'fever' | 'headache' | 'sore throat' | 'sprained ankle' | 'rash' | 'ear infection' | 'sinusitis' | string; // Add 'string' as fallback
 }
 
 const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
-  const getMedicalIssueColor = (issue: string) => {
-    const colors = {
-'fever': 'bg-red-100 text-red-700',
-      'headache': 'bg-orange-100 text-orange-700',
+  const getMedicalIssueColor = (issue: Patient['medical_issue']) => {
+    const colors: Record<string, string> = {
+      fever: 'bg-red-100 text-red-700',
+      headache: 'bg-orange-100 text-orange-700',
       'sore throat': 'bg-yellow-100 text-yellow-700',
       'sprained ankle': 'bg-green-100 text-green-700',
-      'rash': 'bg-pink-100 text-pink-700',
+      rash: 'bg-pink-100 text-pink-700',
       'ear infection': 'bg-cyan-100 text-cyan-700',
-      'sinusitis': 'bg-purple-100 text-purple-700'
+      sinusitis: 'bg-purple-100 text-purple-700',
     };
     return colors[issue] || 'bg-gray-100 text-gray-700';
   };
@@ -35,17 +34,16 @@ const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   };
 
-
   const getAvatarColor = (id: number) => {
     const colors = [
       'bg-blue-500',
-      'bg-purple-500', 
+      'bg-purple-500',
       'bg-pink-500',
       'bg-green-500',
       'bg-yellow-500',
       'bg-indigo-500',
       'bg-red-500',
-      'bg-teal-500'
+      'bg-teal-500',
     ];
     return colors[id % colors.length];
   };
@@ -72,7 +70,6 @@ const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
         </span>
       </div>
 
-  
       <div className="mb-4">
         <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded ${getMedicalIssueColor(patient.medical_issue)}`}>
           {patient.medical_issue}
