@@ -138,7 +138,7 @@ const Home = () => {
             </button>
           </div>
 
-          <div className="flex items-center space-x-2 text-sm text-gray-600">
+          <div className="flex items-center space-x-2 text-sm text-black">
             <Filter className="w-4 h-4" />
             <span>Active Filters: {activeFilters.length}</span>
           </div>
@@ -146,15 +146,15 @@ const Home = () => {
 
         <div className="flex items-center justify-between space-x-4 mb-4">
           <div className="flex-1 relative w-full">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-4 h-4" />
             <input
               type="text"
               placeholder="Search by name..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)} // Update searchTerm when typing
-              className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-3 bg-white border !text-black border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
-            <Filter className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Filter className="absolute right-3 top-1/2 transform -translate-y-1/2 text-black w-4 h-4" />
           </div>
 
           <div className="flex items-center space-x-4">
@@ -163,7 +163,7 @@ const Home = () => {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                className="px-4 py-2 bg-white border border-gray-300 rounded-md  !text-black focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
               >
                 <option value="option1">option1 ↑↓</option>
                 <option value="option2">option2 ↑↓</option>

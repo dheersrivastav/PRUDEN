@@ -26,7 +26,7 @@ const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
       'ear infection': 'bg-cyan-100 text-cyan-700',
       'sinusitis': 'bg-purple-100 text-purple-700'
     };
-    return colors[issue] || 'bg-gray-100 text-gray-700 border border-gray-200';
+    return colors[issue] || 'bg-gray-100 text-black border border-gray-200';
   };
 
   const getInitials = (name: string) => {
