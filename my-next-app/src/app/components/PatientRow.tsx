@@ -1,32 +1,3 @@
-// interface Patient {
-//   patient_id: number;
-//   patient_name: string;
-//   age: number;
-//   photo_url: string | null;
-//   medical_issue: string;
-// }
-
-// const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
-//   return (
-//     <div className="flex items-center justify-between border-b py-4">
-//       {patient.photo_url ? (
-//         <img src={patient.photo_url} alt={patient.patient_name} className="w-16 h-16 object-cover" />
-//       ) : (
-//         <div className="w-16 h-16 bg-gray-300"></div>
-//       )}
-//       <div className="flex-1 ml-4">
-//         <h3>{patient.patient_name}</h3>
-//         <p>Age: {patient.age}</p>
-//       </div>
-//       <p>{patient.medical_issue}</p>
-//     </div>
-//   );
-// };
-
-// export default PatientRow;
-
-
-// PatientRow.tsx - Table View Component
 import React from 'react';
 
 interface Contact {
@@ -41,12 +12,12 @@ interface Patient {
   age: number;
   photo_url: string | null;
   contact: Contact[];
-  medical_issue: string;
+  medical_issue: 'fever' | 'headache' | 'sore throat' | 'sprained ankle' | 'rash' | 'ear infection' | 'sinusitis' | string; // Define the possible medical issues
 }
 
 const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
-  const getMedicalIssueColor = (issue: string) => {
-    const colors = {
+  const getMedicalIssueColor = (issue: Patient['medical_issue']) => {  // Use the union type here
+    const colors: Record<string, string> = {
       'fever': 'bg-red-100 text-red-700',
       'headache': 'bg-orange-100 text-orange-700',
       'sore throat': 'bg-yellow-100 text-yellow-700',
@@ -61,7 +32,6 @@ const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
   const getInitials = (name: string) => {
     return name.split(' ').map(n => n[0]).join('').toUpperCase();
   };
-
 
   const getAvatarColor = (id: number) => {
     const colors = [
@@ -84,7 +54,6 @@ const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
         ID-{String(patient.patient_id).padStart(4, '0')}
       </td>
 
-
       <td className="py-4 px-4">
         <div className="flex items-center space-x-3">
           <div className={`w-10 h-10 rounded-md flex items-center justify-center text-white text-sm font-semibold ${getAvatarColor(patient.patient_id)}`}>
@@ -96,11 +65,9 @@ const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
         </div>
       </td>
 
-
       <td className="py-4 px-4 text-sm text-gray-900 font-medium">
         {patient.age}
       </td>
-
 
       <td className="py-4 px-4">
         <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-md ${getMedicalIssueColor(patient.medical_issue)}`}>
@@ -108,20 +75,17 @@ const PatientRow: React.FC<{ patient: Patient }> = ({ patient }) => {
         </span>
       </td>
 
-
       <td className="py-4 px-4 text-sm text-gray-900">
         {patient.contact?.[0]?.address || (
           <span className="text-red-500 font-medium">N/A</span>
         )}
       </td>
 
-
       <td className="py-4 px-4 text-sm text-gray-900">
         {patient.contact?.[0]?.number || (
           <span className="text-red-500 font-medium">N/A</span>
         )}
       </td>
-
 
       <td className="py-4 px-4 text-sm text-gray-900">
         {patient.contact?.[0]?.email === 'N/A' ? (
