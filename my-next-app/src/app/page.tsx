@@ -122,7 +122,7 @@ const Home = () => {
               onClick={() => setView('table')}
               className={`px-6 py-3 text-sm font-medium rounded-l-lg transition-colors ${view === 'table'
                 ? 'bg-white text-blue-600 border-b-2 border-blue-500'
-                : 'text-gray-600 hover:text-gray-900'
+                : 'text-black hover:text-gray-900'
                 }`}
             >
               Table View
@@ -131,10 +131,10 @@ const Home = () => {
               onClick={() => setView('card')}
               className={`px-6 py-3 text-sm font-medium rounded-r-lg transition-colors ${view === 'card'
                 ? 'bg-white text-blue-600 border-b-2 border-blue-500'
-                : 'text-gray-600 hover:text-gray-900'
+                : 'text-black hover:text-gray-900'
                 }`}
             >
-              Card Viewd
+              Card Viewed
             </button>
           </div>
 
@@ -168,7 +168,7 @@ const Home = () => {
                 <option value="option1">option1 ↑↓</option>
                 <option value="option2">option2 ↑↓</option>
               </select>
-              <select className="px-4 py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              <select className="px-4 py-2 bg-white border border-gray-300 text-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                 <option>option1 ↑↓</option>
               </select>
             </div>

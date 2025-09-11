@@ -27,7 +27,7 @@ const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
       'ear infection': 'bg-cyan-100 text-cyan-700',
       sinusitis: 'bg-purple-100 text-purple-700',
     };
-    return colors[issue] || 'bg-gray-100 text-black';
+    return colors[issue] || 'bg-gray-100 !text-black';
   };
 
   const getInitials = (name: string) => {
@@ -80,7 +80,7 @@ const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
         {/* Address */}
         <div className="flex items-start space-x-2">
           <MapPin className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-          <span className="text-xs text-black ">
+          <span className="text-xs !text-black ">
             {patient.contact?.[0]?.address || 'N/A'}
           </span>
         </div>
@@ -88,7 +88,7 @@ const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
         {/* Phone */}
         <div className="flex items-center space-x-2">
           <Phone className="w-4 h-4 text-gray-400 flex-shrink-0" />
-          <span className="text-xs text-black ">
+          <span className="text-xs !text-black ">
             {patient.contact?.[0]?.number || 'N/A'}
           </span>
         </div>
@@ -96,7 +96,7 @@ const PatientCard: React.FC<{ patient: Patient }> = ({ patient }) => {
         {/* Email */}
         <div className="flex items-start space-x-2">
           <Mail className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-          <span className="text-xs text-black break-all">
+          <span className="text-xs !text-black break-all">
             {patient.contact?.[0]?.email === 'N/A' ? 'N/A' : patient.contact?.[0]?.email || 'N/A'}
           </span>
         </div>
